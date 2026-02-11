@@ -17,8 +17,8 @@
           Quiero que sepas que eres oficialmente una de las perosnas más importantes
           de mi vida y a quien quisiera tener cerca siempre. Es por eso que en este
           día, quiero que recibas una parte de mi como promesa de mi lealtad hacia
-          lo que hoy por hoy, es el vínculo más grande de mi vida. Te quiero como
-          no había querido a nadie antes. <br><br>
+          lo que hoy por hoy, es el vínculo más grande de mi vida. Aún no conocemos
+          mucho del otro, pero eso es lo emocionante. <br><br>
           
           "Tu suerte y la mía, se ven unidas en este día. No hace falta detallar,
           lo que en nuestro interior podemos hallar." <br><br>
