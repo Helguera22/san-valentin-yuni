@@ -28,48 +28,43 @@
     <div v-if="mostrandoMensaje" class="modal-overlay">
       <div class="modal-content">
         <h2>¡SABÍA QUE DIRÍAS QUE SÍ SOLECITO! ❤️</h2>
-        <p>Hiciste mi día más felíz, te quiero mucho.</p>
+        <p>Me hiciste el día mucho más felíz.</p>
         <img 
           src="https://media0.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MjB2Nzdtejd5ejE2ZGp0YnR0aTF3aDhwcGh4dm52Z2szYTcyaDJ3YyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/aN7qg1uheOcEEL9ZgY/200.webp" 
           alt="Éxito"
           class="img-popup"
         >
         <br>
-        <button class="btn-cerrar" @click="reiniciar">REPETIR</button>
+        <button class="btn-cerrar" @click="mostrandoCarta = true">VER CARTA</button>
       </div>
     </div>
+
+    <CartaYuni v-if="mostrandoCarta" @cerrar="mostrandoCarta = false" />
+
   </div>
 </template>
 
 <script>
+import CartaYuni from './components/CartaYuni.vue'; // Importación
+
 export default {
+  components: { CartaYuni }, // Registro
   data() {
     return {
       mostrandoPregunta: false,
       mostrandoMensaje: false,
+      mostrandoCarta: false, // Nuevo estado
       posicionNo: { x: null, y: null }
     };
   },
+  // ... (tus computed y methods se mantienen igual)
   computed: {
     estiloBotonNo() {
       if (this.posicionNo.x === null) return {};
-      return {
-        position: 'fixed',
-        left: `${this.posicionNo.x}px`,
-        top: `${this.posicionNo.y}px`,
-        zIndex: 999
-      };
+      return { position: 'fixed', left: `${this.posicionNo.x}px`, top: `${this.posicionNo.y}px`, zIndex: 999 };
     },
     backgroundStyle() {
-      return {
-        backgroundColor: '#ffdeeb',
-        height: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontFamily: "'Press Start 2P', cursive",
-        overflow: 'hidden'
-      };
+      return { backgroundColor: '#ffdeeb', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Press Start 2P', cursive", overflow: 'hidden' };
     }
   },
   methods: {
@@ -80,11 +75,7 @@ export default {
       this.posicionNo = { x, y };
     },
     aceptar() { this.mostrandoMensaje = true; },
-    reiniciar() {
-      this.mostrandoMensaje = false;
-      this.mostrandoPregunta = false;
-      this.posicionNo = { x: null, y: null };
-    }
+    // Eliminamos reiniciar() o lo dejamos si lo necesitas para otra cosa
   }
 };
 </script>
